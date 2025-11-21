@@ -2110,6 +2110,11 @@ public:
     bool insca;
     bool insca_notlast;
 
+    // add by chenjian for task1
+    JSON json_ap;
+    bool sc_enable_buffering_ap;
+    string buffered_ap;
+
     // no two interrelated client instances should ever have the same sessionid
     char sessionid[10];
 
@@ -2479,6 +2484,8 @@ public:
 
     bool procsc();
     size_t procreqstat();
+
+    void processOneActionPacket(JSON& json, std::shared_ptr<Node>& lastAPDeletedNode);
 
     // API warnings
     void warn(const char*);

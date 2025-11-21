@@ -2485,6 +2485,10 @@ std::pair<bool, int64_t> generateMetaMac(SymmCipher &cipher, InputStreamAccess &
     return std::make_pair(true, chunkMacs.macsmac(&cipher));
 }
 
+// chenjian:
+// This method compute the MAC of a local file
+// and compare it with the remote node's MAC
+
 std::pair<bool, int64_t> CompareLocalFileMetaMacWithNodeKey(FileAccess* fa,
                                                             const std::string& nodeKey,
                                                             int type)
@@ -2497,6 +2501,10 @@ std::pair<bool, int64_t> CompareLocalFileMetaMacWithNodeKey(FileAccess* fa,
     auto result = generateMetaMac(cipher, *fa, remoteIv);
     return {(result.first && result.second == remoteMac), result.second};
 }
+
+// chenjian:
+// Task2 has already been completed by this method
+// What more should I do, did I make any mistake?
 
 bool CompareLocalFileMetaMacWithNode(FileAccess* fa, Node* node)
 {
